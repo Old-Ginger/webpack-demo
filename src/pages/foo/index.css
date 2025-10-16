@@ -1,0 +1,6 @@
+.bg {
+    width: 750px;
+    background-image: url('../../assets/home/bg.png');
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
