@@ -24,13 +24,9 @@ const RegisterModal = ({ handleModal }) => {
         repassword: ''
     })
     useEffect(() => {
-        console.log('respCode', respCode);
 
     }, [])
     const handleOnSubmit = () => {
-        console.log(errors);
-        console.log(Object.values(errors).length);
-        console.log(values);
         if (Object.keys(errors).length == 0) {
             setToastMessage('请填写信息！')
             setShowToast(true)

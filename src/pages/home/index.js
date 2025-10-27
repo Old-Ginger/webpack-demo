@@ -37,7 +37,6 @@ const Home = () => {
         if (Object.values(errors).length > 0) {
             request({
                 url: '/server/userLogin',
-                method: 'POST',
                 data: { ...values, ts: Date.now() }
             }).then(resp => {
                 console.log('resp = ', resp);

@@ -1,7 +1,6 @@
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 const { resolveApp, appSrc } = require("../utils/pathResolve");
 const { options } = require("kolorist");
-console.log('sdfsdfs');
 
 module.exports = {
     entry: './src/index.js',

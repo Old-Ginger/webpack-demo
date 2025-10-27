@@ -16,9 +16,7 @@ service.interceptors.request.use(
         if (token) {
             config.headers = config.headers || {}
             config.headers.token = token
-            console.log('有token，注入token');
         } else {
-            console.log('没有token，使用默认token');
             // config.headers.token = 'sf-token'
         }
         // 默认 Content-Type
@@ -26,8 +24,6 @@ service.interceptors.request.use(
         if (!config.headers['Content-Type'] && ['post', 'put', 'patch'].includes((config.method || '').toLowerCase())) {
             config.headers['Content-Type'] = 'application/json'
         }
-        console.log('·config.headers', config.headers);
-
         return config
     },
     error => Promise.reject(error)
@@ -39,9 +35,14 @@ service.interceptors.response.use(
         let token = response.headers['token']
         if (token) {
             localStorage.setItem('blog.token', token)
+            let userInfo = response.data?.data?.user
+
+            console.log('userInfo = ', response, userInfo);
+            if (Object.keys(userInfo).length > 0) {
+                localStorage.setItem('blog.userInfo', JSON.stringify(userInfo))
+            }
         }
         let respData = response.data
-        console.log(`respData = ${respData}`, JSON.stringify(respData));
         // todo: 当发现登陆超时的时候需要做拦截
         return respData
     },

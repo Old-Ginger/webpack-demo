@@ -7,28 +7,37 @@ import './index.css'
 
 const pages = require.context('./pages', true, /\.js?$/)
 const routes = pages.keys().map((key) => {
-    console.log('key = ', key);
     // key 是src下的目录相对路径
     // 例如: ./foo/index.js 所对应的component的组件
+
     const Component = pages(key).default
-    console.log('component = ', Component);
     const path = key
         .replace(/^\.\//, '/')
         .replace(/\.jsx?$/, '')
         .replace(/\/index$/, '')
         .toLowerCase()
-    console.log('path', path);
 
+    let routePath = ''
+    const isDynamic = /\[.*?\]/.test(path)
+    if (isDynamic) {
+        routePath = '/' + path.replace(/\[(.*?)\]/g, ':$1');
+    } else {
+        routePath = '/' + path;
+    }
+    if (routePath === '//' || routePath === '/') {
+        routePath = '/';
+    } else if (routePath === '') {
+        routePath = '/';
+    }
     return <Route
-        key={path}
-        path={path}
+        key={routePath}
+        path={routePath}
         element={<Component />}
     />
 
 })
 
 const App = () => {
-    console.log(window.location.pathname, '----');
 
     return (
         <BrowserRouter>

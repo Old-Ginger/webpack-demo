@@ -45,11 +45,5 @@ module.exports = async () => {
             new webpack.HotModuleReplacementPlugin(),
             new MyPlugin()
         ],
-        // proxy: {
-        //     "/blog": {
-        //         "target": "http://localhost:3000/blog/",
-        //         "changeOrigin": true
-        //     }
-        // }
     })
 }
